@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Analysis - CareerPilot AI</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 8%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            color: #4f46e5;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            margin-top: 0;
+            font-size: 34px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .score {
+            font-size: 60px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .skill {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 9px 14px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .missing {
+            display: inline-block;
+            background: #fff1f2;
+            color: #be123c;
+            padding: 9px 14px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .roadmap-item {
+            background: #f8fafc;
+            border-left: 5px solid #4f46e5;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+        }
+
+        .project {
+            background: #f8fafc;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+        }
+
+        .interview {
+            background: #eef2ff;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .score-fill {
+            height: 100%;
+            width: {{ analysis.job_readiness_score }}%;
+            background: #4f46e5;
+        }
+
+        .back {
+            display: inline-block;
+            text-decoration: none;
+            background: #4f46e5;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 750px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+    <div class="logo">
+        🚀 CareerPilot AI
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- Hero -->
+
+    <section class="hero">
+
+        <h1>🎯 Career Analysis</h1>
+
+        <p>
+            Target Career:
+            <strong>{{ target_role }}</strong>
+        </p>
+
+        <p>
+            AI-powered analysis of your current career readiness.
+        </p>
+
+    </section>
+
+
+    <!-- Summary + Score -->
+
+    <div class="grid">
+
+
+        <div class="card">
+
+            <h2>🧠 Career Assessment</h2>
+
+            <p>
+                {{ analysis.career_summary }}
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>📊 Job Readiness</h2>
+
+            <div class="score">
+                {{ analysis.job_readiness_score }}%
+            </div>
+
+            <div class="score-bar">
+
+                <div class="score-fill"></div>
+
+            </div>
+
+            <p>
+                {{ analysis.score_reason }}
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Skills -->
+
+    <div class="grid">
+
+
+        <div class="card">
+
+            <h2>✅ Skills Detected</h2>
+
+            {% for skill in analysis.skills %}
+
+                <span class="skill">
+                    {{ skill }}
+                </span>
+
+            {% else %}
+
+                <p>No specific skills were detected.</p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>❌ Skill Gaps</h2>
+
+            {% for skill in analysis.missing_skills %}
+
+                <span class="missing">
+                    {{ skill }}
+                </span>
+
+            {% else %}
+
+                <p>No major skill gaps identified.</p>
+
+            {% endfor %}
+
+        </div>
+
+
+    </div>
+
+
+    <!-- Strengths -->
+
+    <div class="card">
+
+        <h2>💪 Your Strengths</h2>
+
+        <ul>
+
+            {% for item in analysis.strengths %}
+
+                <li>{{ item }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+
+    <!-- Roadmap -->
+
+    <div class="card">
+
+        <h2>📚 Personalized Learning Roadmap</h2>
+
+        {% for item in analysis.roadmap %}
+
+            <div class="roadmap-item">
+
+                <strong>Step {{ loop.index }}</strong>
+
+                <p>{{ item }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Projects -->
+
+    <div class="card">
+
+        <h2>💡 Recommended Projects</h2>
+
+        {% for project in analysis.recommended_projects %}
+
+            <div class="project">
+
+                🚀 {{ project }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Interview -->
+
+    <div class="card">
+
+        <h2>🎤 Interview Preparation</h2>
+
+        {% for topic in analysis.interview_topics %}
+
+            <div class="interview">
+
+                ❓ {{ topic }}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <a href="/" class="back">
+        ← Analyze Another Resume
+    </a>
+
+
+</main>
+
+</body>
+
+</html>
